@@ -130,6 +130,10 @@ footer .brand{color:var(--on-dark);margin-bottom:14px}
 footer h4{color:var(--on-dark);margin:0 0 6px;font:600 1rem var(--display)}
 footer .col a{display:flex;align-items:center;min-height:44px}
 footer .col a:hover{color:var(--on-dark)}
+.social{display:flex;flex-wrap:wrap;gap:8px}
+.social a{display:grid;place-items:center;width:38px;height:38px;border:1px solid #263044;border-radius:10px;color:var(--on-dark-muted);transition:color .15s,border-color .15s,background .15s}
+.social a:hover{color:var(--on-dark);border-color:var(--accent);background:rgb(13 148 136/.14)}
+.social svg{width:17px;height:17px;fill:currentColor}
 .copy a{display:inline-flex;align-items:center;min-height:44px;color:var(--on-dark);text-decoration:underline;text-underline-offset:3px}
 .copy{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 16px;border-top:1px solid #1d2433;padding-block:22px 30px;font-size:.8rem}
 .founder{margin-top:40px;border-radius:16px;min-height:280px;display:flex;align-items:end;padding:28px;color:var(--on-dark);background:radial-gradient(70% 100% at 85% 10%,rgb(13 148 136/.55),transparent 70%),var(--dark)}
