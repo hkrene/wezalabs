@@ -32,15 +32,21 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .links a[aria-current]{color:var(--btn)}
 .nav .cta{display:none}
 .menu{position:relative}
-.menu summary{position:relative;z-index:60;list-style:none;display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:1.2rem}
+.menu summary{position:relative;z-index:60;list-style:none;display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
 .menu summary::-webkit-details-marker{display:none}
+.bars{display:grid;gap:5px;width:20px}
+.bars i{display:block;height:2px;border-radius:2px;background:currentColor;transition:transform .2s ease,opacity .2s ease}
+.menu[open] .bars i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu[open] .bars i:nth-child(2){opacity:0}
+.menu[open] .bars i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .menu:not([open]) nav{display:none}
-.menu[open] summary{font-size:0}
-.menu[open] summary::after{content:"×";font-size:1.6rem;line-height:1}
-.menu nav{position:fixed;inset:0;z-index:50;width:100%;height:100dvh;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:6px;padding:80px max(24px,env(safe-area-inset-right)) 40px max(24px,env(safe-area-inset-left));background:var(--bg);border:0;border-radius:0;box-shadow:none;overflow-y:auto}
+.menu nav{position:fixed;inset:0;z-index:50;width:100%;height:100dvh;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:8px;padding:88px max(24px,env(safe-area-inset-right)) 40px max(24px,env(safe-area-inset-left));background:var(--bg);border:0;border-radius:0;box-shadow:none;overflow-y:auto}
 .menu nav a:not(.btn){padding:16px 12px;border-radius:12px;font:600 1.5rem/1.2 var(--display);text-align:center}
+.menu nav a[aria-current]{color:var(--btn);background:var(--tint)}
 .menu nav .btn{margin-top:18px;min-height:54px}
 body:has(.menu[open]){overflow:hidden}
+body:has(.menu[open])>header{z-index:80;background:transparent;border-color:transparent}
+body:has(.menu[open])>header .brand{position:relative;z-index:60}
 @media(min-width:900px){.links{display:flex}.nav .cta{display:flex;gap:10px}.menu{display:none}}
 .grid{display:grid;gap:14px;margin-top:36px}
 @media(min-width:680px){.g2,.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
